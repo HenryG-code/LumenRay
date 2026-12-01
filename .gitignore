@@ -1,0 +1,13 @@
+build/
+out/
+.cache/
+compile_commands.json
+*.o
+*.obj
+*.exe
+*.ppm
+*.png
+!docs/**/*.png
+.vscode/
+.idea/
+.env
