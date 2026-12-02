@@ -1,0 +1,6 @@
+# Code layout is decided by this file, not by reviewers. `make format` applies it; CI checks it.
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 110
+PointerAlignment: Right
+AllowShortFunctionsOnASingleLine: All

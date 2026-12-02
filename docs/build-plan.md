@@ -23,7 +23,7 @@ Stop when the slice's "done when" list is met, and tell me what to try by hand.
 | Decision | Recommendation | Record in |
 |---|---|---|
 | Algorithm and scene format | Decided: path tracing, a small text scene format plus OBJ | ADR 0001 |
-| Dependencies | vcpkg: GoogleTest, stb_image_write; CUDA toolkit optional | ADR 0004 |
+| Dependencies | Decided: CMake FetchContent, GoogleTest pinned by commit | ADR 0004 |
 | BVH layout | Decided: flat node array | ADR 0002 |
 | GPU backend and tolerance | Decided: optional CUDA, PSNR ≥ 40 dB | ADR 0003 |
 | Licence | Decided: MIT | `LICENSE` |
@@ -82,7 +82,7 @@ Flattened BVH, kernels, a build option that is off when no toolkit is found.
 | Slice | Status | Evidence |
 |---|---|---|
 | 0 Feasibility prototype | Done | All 5 gates passed ([feasibility](feasibility.md)); ADRs 0001 to 0003 |
-| 1 Skeleton and CI | Not started | |
+| 1 Skeleton and CI | In progress | Local `make test`, `make asan` and `make lint` pass (2026-12-02); green CI to record |
 | 2 Maths, rays and spheres | Not started | |
 | 3 Materials and scene files | Not started | |
 | 4 Triangles and BVH | Not started | |

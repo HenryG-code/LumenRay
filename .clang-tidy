@@ -1,0 +1,18 @@
+# clang-tidy reads compile_commands.json and looks for likely bugs and outdated patterns, beyond what
+# compiler warnings catch. Each disabled check has a reason.
+Checks: >
+  bugprone-*,
+  clang-analyzer-*,
+  modernize-*,
+  performance-*,
+  readability-*,
+  -modernize-use-trailing-return-type,
+  -readability-identifier-length,
+  -readability-magic-numbers,
+  -bugprone-easily-swappable-parameters
+# modernize-use-trailing-return-type: `auto f() -> int` everywhere is a style choice, not a fix.
+# readability-identifier-length: x, y, t and n are the normal names in maths code.
+# readability-magic-numbers: constants such as 0.5f or 255 are clearer inline in a renderer.
+# bugprone-easily-swappable-parameters: fires on every (x, y) and (width, height) pair.
+WarningsAsErrors: '*'
+HeaderFilterRegex: 'src/.*'

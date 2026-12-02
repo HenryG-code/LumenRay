@@ -1,6 +1,6 @@
 # Architecture
 
-arc42 structure. Everything here is **planned**.
+arc42 structure. Everything here is **planned** unless marked as built.
 
 ## 1. Goals
 
@@ -48,6 +48,22 @@ flowchart LR
 | `render_cuda` | Flattened BVH and kernels, optional target |
 | `film` | Accumulation, tone mapping, PNG writing |
 
+**Built so far (slice 1):** the build is split into three CMake targets. `lumenray_core` is a library
+holding all renderer code (today only `version`). The `lumenray` program and the `lumenray_tests`
+binary both link it, so tests exercise exactly the code the program runs. Strict warnings come from an
+interface target, `lumenray_warnings`, so they apply to our code but not to GoogleTest.
+
+## 6. Build and quality checks
+
+| Check | Where | Why |
+|---|---|---|
+| Warnings as errors (`-Wall -Wextra -Wconversion …`) | Every build | Implicit number conversions are a classic source of renderer bugs |
+| GoogleTest through CTest | `make test`, CI | Each test reported by name |
+| Address and undefined-behaviour sanitizers | `make asan`, CI | Catches out-of-bounds reads and overflow at run time, which tests alone can miss |
+| clang-format, clang-tidy | `make lint`, CI | Layout settled by a tool; tidy finds likely bugs warnings miss |
+
+CI runs debug, sanitizer and release builds on Linux without a GPU.
+
 ## 7. Deployment
 
 A command-line program. Benchmarks record CPU, GPU, driver, compiler and flags.
@@ -59,6 +75,7 @@ A command-line program. Benchmarks record CPU, GPU, driver, compiler and flags.
 | [0001](adr/0001-path-tracing-and-scene-format.md) | Path tracing; a small text scene format plus OBJ |
 | [0002](adr/0002-bvh-layout.md) | BVH as a flat node array, at most 4 triangles per leaf |
 | [0003](adr/0003-cuda-backend-and-tolerance.md) | Optional CUDA backend sharing maths with the CPU; `float`; match at PSNR ≥ 40 dB |
+| [0004](adr/0004-dependencies.md) | Dependencies through CMake FetchContent, pinned to a commit |
 
 ## 10. Risks
 
